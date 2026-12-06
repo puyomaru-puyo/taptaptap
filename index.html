@@ -2,36 +2,53 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10100f">
-<title>連打王 — 1分間チャレンジ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b9f0ec">
+<meta name="description" content="60秒でアヒルを何回タップできる？結果をSNSでシェアして挑戦しよう！">
+<meta property="og:title" content="あひる連打チャレンジ｜連打王">
+<meta property="og:description" content="60秒でアヒルを何回タップできる？あなたの称号は？">
+<title>あひる連打チャレンジ — 連打王</title>
 <style>
-:root{color-scheme:dark;--bg:#10100f;--panel:#1b1b19;--muted:#aaa79f;--ink:#f5f1e8;--lime:#d8ff62;--orange:#ff865c}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#343624 0,transparent 48%),var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}.game{width:min(100%,620px);text-align:center}.eyebrow{color:var(--lime);font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.title{font-size:clamp(2.5rem,9vw,5rem);line-height:1;margin:14px 0 10px;letter-spacing:-.07em}.lead{color:var(--muted);margin:0 0 32px}.board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid #ffffff12;border-radius:18px;padding:18px}.label{font-size:.75rem;color:var(--muted);letter-spacing:.08em}.value{font-variant-numeric:tabular-nums;font-size:clamp(2.3rem,9vw,3.5rem);font-weight:850;line-height:1.1;margin-top:6px}.value small{font-size:1rem;color:var(--muted)}.arena{background:var(--panel);border:1px solid #ffffff12;border-radius:24px;padding:clamp(20px,6vw,38px)}.message{min-height:30px;color:var(--muted);margin-bottom:20px}.tap{width:min(54vw,240px);aspect-ratio:1;border:0;border-radius:50%;background:var(--lime);color:#17180e;font:900 clamp(1.5rem,6vw,2.2rem)/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 12px 0 #91ad37,0 18px 40px #d8ff6225;cursor:pointer;transition:transform .08s,box-shadow .08s;touch-action:manipulation;user-select:none;-webkit-user-select:none}.tap:hover{filter:brightness(1.05)}.tap:active{transform:translateY(8px) scale(.98);box-shadow:0 4px 0 #91ad37}.tap:disabled{cursor:default;filter:grayscale(.55);opacity:.68}.action{display:block;width:100%;margin-top:24px;padding:15px;border:1px solid #ffffff26;border-radius:13px;background:#ffffff0b;color:var(--ink);font:700 1rem ui-sans-serif,system-ui,sans-serif;cursor:pointer}.action:hover{background:#ffffff16}.action:focus-visible,.tap:focus-visible{outline:3px solid white;outline-offset:5px}.hint{font-size:.78rem;color:var(--muted);margin:16px 0 0}.result{display:none;margin-top:20px;padding:18px;border-radius:16px;background:#ffffff08}.result.show{display:block}.result strong{display:block;font-size:1.7rem;color:var(--lime);margin:4px}.legend{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.78rem}.legend b{color:var(--ink)}@media(max-width:430px){body{padding:16px}.arena{padding:22px 16px}}
+:root{color-scheme:light;--ink:#193b46;--muted:#59747a;--sky:#b9f0ec;--mint:#e9f9d8;--coral:#ff765e;--yellow:#ffdf32;--stroke:#183a452e}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 12%,#f4ffe1 0,#d3f8e8 34%,#91dfdf 100%);color:var(--ink);font-family:ui-rounded,"Hiragino Maru Gothic ProN",system-ui,-apple-system,"Segoe UI",sans-serif}.game{position:relative;overflow:hidden;isolation:isolate;width:min(100%,430px);min-height:min(100svh,860px);padding:clamp(22px,5vh,42px) clamp(20px,6vw,32px) 22px;border:1px solid #ffffffc9;border-radius:30px;background:linear-gradient(160deg,#f8ffed 0%,#e5f8e4 54%,#d4f3e8 100%);box-shadow:0 24px 80px #185b5b26;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}.game:before,.game:after{content:"";position:absolute;z-index:-1;border-radius:50%;background:#fff8}.game:before{width:210px;height:210px;top:26%;left:-130px}.game:after{width:220px;height:220px;right:-150px;bottom:13%}.header{width:100%}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--stroke);border-radius:99px;background:#ffffffa8;color:#386168;font-size:.68rem;font-weight:850;letter-spacing:.13em}.eyebrow:before{content:"✦";color:#f5a533}.title{font-size:clamp(2.2rem,10vw,3.3rem);line-height:1.05;margin:13px 0 7px;letter-spacing:-.08em;font-weight:950}.lead{margin:0;color:var(--muted);font-size:.93rem;font-weight:650}.board{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:8px 0}.stat{padding:13px 10px 12px;background:#ffffffbc;border:1px solid #ffffff;border-radius:20px;box-shadow:0 5px 14px #38666a10}.label{font-size:.64rem;color:#668188;letter-spacing:.13em;font-weight:850}.value{font-variant-numeric:tabular-nums;font-size:clamp(2rem,9vw,2.7rem);font-weight:950;line-height:1.12;margin-top:3px;letter-spacing:-.05em}.value small{font-size:.9rem;color:var(--muted);letter-spacing:0;margin-left:2px}.arena{width:100%;padding:13px 15px 16px;border-radius:25px;background:#ffffff71;border:1px solid #ffffffa6}.message{min-height:26px;color:#496a6c;font-size:.84rem;font-weight:750;margin-bottom:4px}.tap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;min-height:180px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .1s;outline-offset:4px}.duck{display:block;width:min(100%,310px);height:auto;overflow:visible;filter:drop-shadow(0 10px 2px #99791b25);animation:bob 1.8s ease-in-out infinite}.tap-label{display:inline-block;margin-top:-7px;padding:7px 19px;border:2px solid #fff;border-radius:99px;background:var(--coral);color:#fff;font-weight:950;font-size:.94rem;letter-spacing:.08em;box-shadow:0 4px 0 #d65648}.tap:hover .duck{filter:drop-shadow(0 12px 3px #99791b2d) brightness(1.025)}.tap:active{transform:scale(.96) translateY(5px)}.tap:active .duck{animation:none}.tap:disabled{cursor:default;opacity:.65;filter:grayscale(.35)}.action{display:block;width:100%;min-height:50px;margin-top:10px;padding:13px 16px;border:0;border-radius:15px;background:var(--ink);color:white;font:850 1rem ui-rounded,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 5px 0 #102b34;transition:transform .08s,box-shadow .08s}.action:hover{background:#28535c}.action:active{transform:translateY(3px);box-shadow:0 2px 0 #102b34}.action:disabled{cursor:default;opacity:.55}.action.secondary{background:#fff;color:var(--ink);border:1px solid var(--stroke);box-shadow:0 4px 0 #c5ded5}.action.secondary:hover{background:#f8fff1}.hint{font-size:.72rem;color:#648080;margin:8px 0 0}.result{display:none;width:100%;margin-top:12px;padding:15px 12px 10px;border:2px solid #ffffff;border-radius:20px;background:#fff9df;box-shadow:0 5px 0 #edd28e}.result.show{display:block}.result .caption{font-size:.72rem;font-weight:850;letter-spacing:.08em;color:#927639}.result strong{display:block;font-size:1.75rem;color:#cc573e;margin:2px 0 0}.result .result-note{font-size:.76rem;color:#795f36;font-weight:750}.legend{width:100%;display:flex;justify-content:center;gap:7px 12px;flex-wrap:wrap;padding-top:4px;color:#4a6b6c;font-size:.68rem;font-weight:700}.legend b{color:var(--ink);font-weight:950}.footer{font-size:.62rem;color:#648080;font-weight:800;letter-spacing:.12em}.action:focus-visible,.tap:focus-visible{outline:3px solid #e35449;outline-offset:4px}@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1deg)}}@media(max-width:480px){body{padding:0}.game{width:100%;min-height:100svh;border:0;border-radius:0;box-shadow:none;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}}@media(max-height:740px){body{padding:0}.game{min-height:100svh;border-radius:0;box-shadow:none;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}.title{font-size:2.2rem}.duck{width:min(100%,270px)}.tap{min-height:145px}.board{gap:8px}.stat{padding:9px}.arena{padding:10px 12px}}
 </style>
 </head>
 <body>
 <main class="game">
- <div class="eyebrow">ONE MINUTE · ONE PLAYER</div>
- <h1 class="title">連打王</h1>
- <p class="lead">60秒で、あなたは何回押せる？</p>
+ <header class="header">
+  <div class="eyebrow">60 SEC · DUCK TAP CHALLENGE</div>
+  <h1 class="title">あひる連打<br>チャレンジ</h1>
+  <p class="lead">60秒で、何回クワッと押せる？</p>
+ </header>
  <section class="board" aria-label="ゲーム状況">
-  <div class="stat"><div class="label">REMAINING</div><div class="value" id="time" aria-live="off">60<small>秒</small></div></div>
-  <div class="stat"><div class="label">TAPS</div><div class="value" id="score" aria-live="polite">0<small>回</small></div></div>
+  <div class="stat"><div class="label">のこり</div><div class="value" id="time" aria-live="off">60<small>秒</small></div></div>
+  <div class="stat"><div class="label">タップ</div><div class="value" id="score" aria-live="polite">0<small>回</small></div></div>
  </section>
  <section class="arena">
-  <div class="message" id="message" aria-live="polite">スタートを押してチャレンジ開始！</div>
-  <button class="tap" id="tap" type="button" disabled>連打！</button>
-  <button class="action" id="start" type="button">スタート</button>
-  <p class="hint">スタート後、ボタンをひたすら連打！</p>
+  <div class="message" id="message" aria-live="polite">スタートしたら、アヒルを連打！</div>
+  <button class="tap" id="tap" type="button" aria-label="アヒルをタップして連打" disabled>
+   <svg class="duck" viewBox="0 0 320 190" role="img" aria-label="横向きの黄色いアヒルのおもちゃ">
+    <path d="M74 70c-13-3-21-13-22-24 11 2 19 7 25 16-8-12-7-23 0-32 8 12 11 23 8 35 10-19 28-30 49-30 34 0 58 26 58 59v9c23-5 45 1 61 15l27-20c8-6 16-1 15 8l-4 33c-1 9-6 16-14 20-26 16-61 26-104 26H131c-48 0-79-21-83-53-3-25 7-47 26-62Z" fill="#ffdf32" stroke="#193b46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M54 78c-11-1-20-5-28-13-4-4-2-10 3-10l20 5-12-18c-3-5 1-10 6-7l24 16" fill="#ff8a32" stroke="#193b46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M125 105c17 13 37 13 53 0" fill="none" stroke="#edbf19" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <path d="M218 84c14 1 24 7 33 16" fill="none" stroke="#fff49b" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <ellipse cx="101" cy="61" rx="4.3" ry="6" fill="#193b46"/><circle cx="102.5" cy="59" r="1.5" fill="#fff"/>
+    <path d="M93 52c3-4 8-5 12-2" fill="none" stroke="#193b46" stroke-width="3" stroke-linecap="round"/>
+    <path d="M87 73c-5 4-9 5-14 3" fill="none" stroke="#ff9e75" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+   </svg>
+   <span class="tap-label">タップ！</span>
+  </button>
+  <button class="action" id="start" type="button">チャレンジスタート</button>
+  <p class="hint">タップするとアヒルが「クワッ！」</p>
   <div class="result" id="result" role="status"></div>
  </section>
  <div class="legend"><span>0〜50回 <b>バブちゃん</b></span><span>51〜149回 <b>常人</b></span><span>150回〜 <b>人外</b></span></div>
+ <footer class="footer">#あひる連打チャレンジ</footer>
 </main>
 <script>
 (()=>{
  const DURATION=60_000;
  const timeEl=document.querySelector('#time'),scoreEl=document.querySelector('#score'),tap=document.querySelector('#tap'),start=document.querySelector('#start'),message=document.querySelector('#message'),result=document.querySelector('#result');
-  let score=0,deadline=0,timer=null,state='ready',audioContext=null;
+ let score=0,deadline=0,timer=null,state='ready',audioContext=null;
  function quack(){
   try{
    audioContext??=new(window.AudioContext||window.webkitAudioContext)();
@@ -46,13 +63,18 @@
  }
  const rank=n=>n<=50?'バブちゃん':n<=149?'常人':'人外';
  function paintTime(){const left=Math.max(0,deadline-Date.now());timeEl.innerHTML=`${Math.ceil(left/1000)}<small>秒</small>`;if(left===0)finish();}
- function finish(){if(state!=='playing')return;state='done';clearInterval(timer);timer=null;tap.disabled=true;start.disabled=false;start.textContent='もう一度あそぶ';message.textContent='チャレンジ終了！';result.innerHTML=`記録は <strong>${score}回 — ${rank(score)}</strong>！`;result.classList.add('show');}
- function begin(){score=0;scoreEl.innerHTML='0<small>回</small>';timeEl.innerHTML='60<small>秒</small>';result.classList.remove('show');result.textContent='';message.textContent='いけるところまで連打！';state='playing';tap.disabled=false;start.disabled=true;deadline=Date.now()+DURATION;timer=setInterval(paintTime,50);tap.focus({preventScroll:true});}
+ function shareMessage(){return `「あひる連打チャレンジ」に挑戦！60秒で${score}回タップ、称号は【${rank(score)}】でした🦆 あなたは何回いける？ #あひる連打チャレンジ #連打王`}
+ async function shareResult(){
+  const text=shareMessage(),url=/^https?:$/.test(location.protocol)?location.href:'';
+  if(navigator.share){try{await navigator.share({title:'あひる連打チャレンジ',text,...(url?{url}:{})});return}catch(error){if(error.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(`${text}${url?'\n'+url:''}`);message.textContent='共有文をコピーしました！SNSに貼り付けてね';shareButton.textContent='コピーしました！'}catch{message.textContent=text;shareButton.textContent='共有文を表示中'}
+ }
+ let shareButton;
+ function finish(){if(state!=='playing')return;state='done';clearInterval(timer);timer=null;tap.disabled=true;start.disabled=false;start.textContent='もう一度あそぶ';message.textContent='チャレンジ終了！';result.innerHTML=`<div class="caption">あなたの記録</div><strong>${score}回 — ${rank(score)}</strong><div class="result-note">スクリーンショットを撮ってシェアしよう🦆</div><button class="action secondary" id="share" type="button">結果をSNSでシェア</button>`;shareButton=result.querySelector('#share');shareButton.addEventListener('click',shareResult);result.classList.add('show');}
+ function begin(){score=0;scoreEl.innerHTML='0<small>回</small>';timeEl.innerHTML='60<small>秒</small>';result.classList.remove('show');result.textContent='';message.textContent='クワッ！いけるところまで連打！';state='playing';tap.disabled=false;start.disabled=true;deadline=Date.now()+DURATION;timer=setInterval(paintTime,50);tap.focus({preventScroll:true});}
  tap.addEventListener('click',()=>{if(state!=='playing')return;if(Date.now()>=deadline){finish();return}score++;scoreEl.innerHTML=`${score}<small>回</small>`;quack();});
  start.addEventListener('click',begin);
 })();
 </script>
 </body>
 </html>
-
-
