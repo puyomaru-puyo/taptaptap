@@ -41,7 +41,7 @@
  const DURATION=60_000;
  const timeEl=document.querySelector('#time'),scoreEl=document.querySelector('#score'),tap=document.querySelector('#tap'),start=document.querySelector('#start'),message=document.querySelector('#message'),result=document.querySelector('#result');
  let score=0,deadline=0,timer=null,state='ready';
- const duckSound=new Audio('se_duck02.mp3');duckSound.preload='auto';duckSound.volume=.85;
+ const duckSound=new Audio('se_duck02.mp3');duckSound.preload='auto';duckSound.volume=.425;
  function quack(){try{duckSound.currentTime=0;const play=duckSound.play();play?.catch(()=>{})}catch{}}
  const rank=n=>n<=50?'バブちゃん':n<=149?'常人':'人外';
  function paintTime(){const left=Math.max(0,deadline-Date.now());timeEl.innerHTML=`${Math.ceil(left/1000)}<small>秒</small>`;if(left===0)finish();}
@@ -60,6 +60,7 @@
 </script>
 </body>
 </html>
+
 
 
 
