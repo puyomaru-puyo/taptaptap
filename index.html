@@ -30,7 +30,6 @@
 
   </button>
   <button class="action" id="start" type="button">チャレンジスタート</button>
-  <p class="hint">タップするとアヒルが「クワッ！」</p>
   <div class="result" id="result" role="status"></div>
  </section>
  <div class="legend"><span>0〜50回 <b>バブちゃん</b></span><span>51〜149回 <b>常人</b></span><span>150回〜 <b>人外</b></span></div>
@@ -63,13 +62,14 @@
  }
  let shareButton;
  function finish(){if(state!=='playing')return;state='done';clearInterval(timer);timer=null;tap.disabled=true;start.disabled=false;start.textContent='もう一度あそぶ';message.textContent='チャレンジ終了！';result.innerHTML=`<div class="caption">あなたの記録</div><strong>${score}回 — ${rank(score)}</strong><div class="result-note">スクリーンショットを撮ってシェアしよう🦆</div><button class="action secondary" id="share" type="button">結果をSNSでシェア</button>`;shareButton=result.querySelector('#share');shareButton.addEventListener('click',shareResult);result.classList.add('show');}
- function begin(){score=0;scoreEl.innerHTML='0<small>回</small>';timeEl.innerHTML='60<small>秒</small>';result.classList.remove('show');result.textContent='';message.textContent='クワッ！いけるところまで連打！';state='playing';tap.disabled=false;start.disabled=true;deadline=Date.now()+DURATION;timer=setInterval(paintTime,50);tap.focus({preventScroll:true});}
+ function begin(){score=0;scoreEl.innerHTML='0<small>回</small>';timeEl.innerHTML='60<small>秒</small>';result.classList.remove('show');result.textContent='';message.textContent='いけるところまで連打！';state='playing';tap.disabled=false;start.disabled=true;deadline=Date.now()+DURATION;timer=setInterval(paintTime,50);tap.focus({preventScroll:true});}
  tap.addEventListener('click',()=>{if(state!=='playing')return;if(Date.now()>=deadline){finish();return}score++;scoreEl.innerHTML=`${score}<small>回</small>`;quack();});
  start.addEventListener('click',begin);
 })();
 </script>
 </body>
 </html>
+
 
 
 
