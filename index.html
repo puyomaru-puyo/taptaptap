@@ -31,14 +31,28 @@
 (()=>{
  const DURATION=60_000;
  const timeEl=document.querySelector('#time'),scoreEl=document.querySelector('#score'),tap=document.querySelector('#tap'),start=document.querySelector('#start'),message=document.querySelector('#message'),result=document.querySelector('#result');
- let score=0,deadline=0,timer=null,state='ready';
+  let score=0,deadline=0,timer=null,state='ready',audioContext=null;
+ function quack(){
+  try{
+   audioContext??=new(window.AudioContext||window.webkitAudioContext)();
+   if(audioContext.state==='suspended')audioContext.resume();
+   const now=audioContext.currentTime;
+   const osc=audioContext.createOscillator(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();
+   osc.type='sawtooth';osc.frequency.setValueAtTime(680,now);osc.frequency.exponentialRampToValueAtTime(300,now+.13);
+   filter.type='lowpass';filter.frequency.setValueAtTime(1450,now);filter.frequency.exponentialRampToValueAtTime(520,now+.13);filter.Q.value=2.5;
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.22,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.14);
+   osc.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.15);
+  }catch{}
+ }
  const rank=n=>n<=50?'バブちゃん':n<=149?'常人':'人外';
  function paintTime(){const left=Math.max(0,deadline-Date.now());timeEl.innerHTML=`${Math.ceil(left/1000)}<small>秒</small>`;if(left===0)finish();}
  function finish(){if(state!=='playing')return;state='done';clearInterval(timer);timer=null;tap.disabled=true;start.disabled=false;start.textContent='もう一度あそぶ';message.textContent='チャレンジ終了！';result.innerHTML=`記録は <strong>${score}回 — ${rank(score)}</strong>！`;result.classList.add('show');}
  function begin(){score=0;scoreEl.innerHTML='0<small>回</small>';timeEl.innerHTML='60<small>秒</small>';result.classList.remove('show');result.textContent='';message.textContent='いけるところまで連打！';state='playing';tap.disabled=false;start.disabled=true;deadline=Date.now()+DURATION;timer=setInterval(paintTime,50);tap.focus({preventScroll:true});}
- tap.addEventListener('click',()=>{if(state!=='playing')return;if(Date.now()>=deadline){finish();return}score++;scoreEl.innerHTML=`${score}<small>回</small>`;});
+ tap.addEventListener('click',()=>{if(state!=='playing')return;if(Date.now()>=deadline){finish();return}score++;scoreEl.innerHTML=`${score}<small>回</small>`;quack();});
  start.addEventListener('click',begin);
 })();
 </script>
 </body>
 </html>
+
+
