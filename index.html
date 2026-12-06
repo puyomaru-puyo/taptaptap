@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10100f">
+<title>連打王 — 1分間チャレンジ</title>
+<style>
+:root{color-scheme:dark;--bg:#10100f;--panel:#1b1b19;--muted:#aaa79f;--ink:#f5f1e8;--lime:#d8ff62;--orange:#ff865c}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#343624 0,transparent 48%),var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}.game{width:min(100%,620px);text-align:center}.eyebrow{color:var(--lime);font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.title{font-size:clamp(2.5rem,9vw,5rem);line-height:1;margin:14px 0 10px;letter-spacing:-.07em}.lead{color:var(--muted);margin:0 0 32px}.board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid #ffffff12;border-radius:18px;padding:18px}.label{font-size:.75rem;color:var(--muted);letter-spacing:.08em}.value{font-variant-numeric:tabular-nums;font-size:clamp(2.3rem,9vw,3.5rem);font-weight:850;line-height:1.1;margin-top:6px}.value small{font-size:1rem;color:var(--muted)}.arena{background:var(--panel);border:1px solid #ffffff12;border-radius:24px;padding:clamp(20px,6vw,38px)}.message{min-height:30px;color:var(--muted);margin-bottom:20px}.tap{width:min(54vw,240px);aspect-ratio:1;border:0;border-radius:50%;background:var(--lime);color:#17180e;font:900 clamp(1.5rem,6vw,2.2rem)/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 12px 0 #91ad37,0 18px 40px #d8ff6225;cursor:pointer;transition:transform .08s,box-shadow .08s;touch-action:manipulation;user-select:none;-webkit-user-select:none}.tap:hover{filter:brightness(1.05)}.tap:active{transform:translateY(8px) scale(.98);box-shadow:0 4px 0 #91ad37}.tap:disabled{cursor:default;filter:grayscale(.55);opacity:.68}.action{display:block;width:100%;margin-top:24px;padding:15px;border:1px solid #ffffff26;border-radius:13px;background:#ffffff0b;color:var(--ink);font:700 1rem ui-sans-serif,system-ui,sans-serif;cursor:pointer}.action:hover{background:#ffffff16}.action:focus-visible,.tap:focus-visible{outline:3px solid white;outline-offset:5px}.hint{font-size:.78rem;color:var(--muted);margin:16px 0 0}.result{display:none;margin-top:20px;padding:18px;border-radius:16px;background:#ffffff08}.result.show{display:block}.result strong{display:block;font-size:1.7rem;color:var(--lime);margin:4px}.legend{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.78rem}.legend b{color:var(--ink)}@media(max-width:430px){body{padding:16px}.arena{padding:22px 16px}}
+</style>
+</head>
+<body>
+<main class="game">
+ <div class="eyebrow">ONE MINUTE · ONE PLAYER</div>
+ <h1 class="title">連打王</h1>
+ <p class="lead">60秒で、あなたは何回押せる？</p>
+ <section class="board" aria-label="ゲーム状況">
+  <div class="stat"><div class="label">REMAINING</div><div class="value" id="time" aria-live="off">60<small>秒</small></div></div>
+  <div class="stat"><div class="label">TAPS</div><div class="value" id="score" aria-live="polite">0<small>回</small></div></div>
+ </section>
+ <section class="arena">
+  <div class="message" id="message" aria-live="polite">スタートを押してチャレンジ開始！</div>
+  <button class="tap" id="tap" type="button" disabled>連打！</button>
+  <button class="action" id="start" type="button">スタート</button>
+  <p class="hint">スタート後、ボタンをひたすら連打！</p>
+  <div class="result" id="result" role="status"></div>
+ </section>
+ <div class="legend"><span>0〜50回 <b>バブちゃん</b></span><span>51〜149回 <b>常人</b></span><span>150回〜 <b>人外</b></span></div>
+</main>
+<script>
+(()=>{
+ const DURATION=60_000;
+ const timeEl=document.querySelector('#time'),scoreEl=document.querySelector('#score'),tap=document.querySelector('#tap'),start=document.querySelector('#start'),message=document.querySelector('#message'),result=document.querySelector('#result');
+ let score=0,deadline=0,timer=null,state='ready';
+ const rank=n=>n<=50?'バブちゃん':n<=149?'常人':'人外';
+ function paintTime(){const left=Math.max(0,deadline-Date.now());timeEl.innerHTML=`${Math.ceil(left/1000)}<small>秒</small>`;if(left===0)finish();}
+ function finish(){if(state!=='playing')return;state='done';clearInterval(timer);timer=null;tap.disabled=true;start.disabled=false;start.textContent='もう一度あそぶ';message.textContent='チャレンジ終了！';result.innerHTML=`記録は <strong>${score}回 — ${rank(score)}</strong>！`;result.classList.add('show');}
+ function begin(){score=0;scoreEl.innerHTML='0<small>回</small>';timeEl.innerHTML='60<small>秒</small>';result.classList.remove('show');result.textContent='';message.textContent='いけるところまで連打！';state='playing';tap.disabled=false;start.disabled=true;deadline=Date.now()+DURATION;timer=setInterval(paintTime,50);tap.focus({preventScroll:true});}
+ tap.addEventListener('click',()=>{if(state!=='playing')return;if(Date.now()>=deadline){finish();return}score++;scoreEl.innerHTML=`${score}<small>回</small>`;});
+ start.addEventListener('click',begin);
+})();
+</script>
+</body>
+</html>
