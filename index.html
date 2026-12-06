@@ -40,19 +40,9 @@
 (()=>{
  const DURATION=60_000;
  const timeEl=document.querySelector('#time'),scoreEl=document.querySelector('#score'),tap=document.querySelector('#tap'),start=document.querySelector('#start'),message=document.querySelector('#message'),result=document.querySelector('#result');
- let score=0,deadline=0,timer=null,state='ready',audioContext=null;
- function quack(){
-  try{
-   audioContext??=new(window.AudioContext||window.webkitAudioContext)();
-   if(audioContext.state==='suspended')audioContext.resume();
-   const now=audioContext.currentTime;
-   const osc=audioContext.createOscillator(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();
-   osc.type='sawtooth';osc.frequency.setValueAtTime(680,now);osc.frequency.exponentialRampToValueAtTime(300,now+.13);
-   filter.type='lowpass';filter.frequency.setValueAtTime(1450,now);filter.frequency.exponentialRampToValueAtTime(520,now+.13);filter.Q.value=2.5;
-   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.22,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.14);
-   osc.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.15);
-  }catch{}
- }
+ let score=0,deadline=0,timer=null,state='ready';
+ const duckSound=new Audio('se_duck02.mp3');duckSound.preload='auto';duckSound.volume=.85;
+ function quack(){try{duckSound.currentTime=0;const play=duckSound.play();play?.catch(()=>{})}catch{}}
  const rank=n=>n<=50?'バブちゃん':n<=149?'常人':'人外';
  function paintTime(){const left=Math.max(0,deadline-Date.now());timeEl.innerHTML=`${Math.ceil(left/1000)}<small>秒</small>`;if(left===0)finish();}
  function shareMessage(){return `「あひる連打チャレンジ」に挑戦！60秒で${score}回タップ、称号は【${rank(score)}】でした🦆 あなたは何回いける？ #あひる連打チャレンジ #連打王`}
@@ -70,6 +60,7 @@
 </script>
 </body>
 </html>
+
 
 
 
